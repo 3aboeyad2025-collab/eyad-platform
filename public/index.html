@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="منصة إياد التعليمية - مسار الرياضيات والـ Math">
+  <meta name="theme-color" content="#4f46e5">
+  <title>منصة إياد التعليمية | Eyad Platform</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+ 
+  <!--<link rel="stylesheet" href="style.css"----->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages/slides.css">
+
+</head>
+<body>
+
+  <!-- الشريط العلوي الموحد -->
+  <header class="site-header" id="top">
+    <div class="container header-bar">
+
+      <!-- زر لوجو منصة إياد المعتمد -->
+      <button class="brand-trigger" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainDropdown" aria-label="فتح القائمة الرئيسية">
+        <span class="brand-logo" aria-hidden="true">
+         <img src="../assets/logo.png" alt="شعار منصة إياد" class="brand-logo-img">
+
+            <defs>
+              <linearGradient id="eyadCapGrad" x1="4" y1="6" x2="36" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4F46E5"/>
+                <stop offset="1" stop-color="#0EA5E9"/>
+              </linearGradient>
+            </defs>
+            <!-- قبعة معرفة عصرية -->
+            <path d="M20 7L36 15L20 23L4 15L20 7Z" fill="url(#eyadCapGrad)"/>
+            <path d="M10 19.5V27.5C10 30.2 14.5 32.5 20 32.5C25.5 32.5 30 30.2 30 27.5V19.5" stroke="url(#eyadCapGrad)" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- حرف E مدمج بحركة صاعدة -->
+            <path d="M15.5 13.5H25.5M15.5 18H23.5M15.5 22.5H26.5M15.5 13.5V22.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- نجمة الذكاء الاصطناعي / التقدم -->
+            <path d="M33 5.5L33.9 8.1L36.5 9L33.9 9.9L33 12.5L32.1 9.9L29.5 9L32.1 8.1L33 5.5Z" fill="#0EA5E9"/>
+          </sv>
+        </span>
+        <span class="brand-text">
+          <strong data-i18n="brandName">منصة إياد</strong>
+          <small data-i18n="brandTag">القائمة ▾</small>
+        </span>
+      </button>
+
+      <!-- زر تبديل اللغة -->
+      <div class="header-actions">
+        <button class="lang-btn" id="langToggle" type="button" aria-label="تغيير اللغة">
+          <span id="langLabel">English</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- القائمة المنسدلة وتضم رابط الرياضيات فقط -->
+    <nav class="main-dropdown" id="mainDropdown" aria-label="القائمة الرئيسية">
+      <div class="container">
+        <ul class="nav-list" id="navLinksContainer"></ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- مساحة رئيسية نظيفة بدون محتوى إضافي -->
+  <main id="mainContent">
+    <section class="hero-section">
+      <div class="container hero-box">
+        <h1 data-i18n="heroTitle">منصة إياد</h1>
+        <p data-i18n="heroSub">مسار الرياضيات</p>
+        <a href="pages/math.html" class="btn btn-primary" data-i18n="mathLinkText">الرياضيات</a>
+      </div>
+    </section>
+    <section class="slides-section" id="religiousSlidesSection" aria-label="العرض التقديمي الديني">
+  <div class="container">
+    <div class="slides-card" id="religiousSlidesContainer"></div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="social-links" id="socialLinks"></div>
+      <p data-i18n="footerCopy">© 2026 منصة إياد</p>
+    </div>
+  </footer>
+ 
+  <script src="data.js"></script>
+  <script src="pages/slides-data.js"></script>
+  <script src="app.js"></script>
+          
+  
+</body>
+</html>
