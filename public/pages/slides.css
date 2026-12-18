@@ -1,0 +1,91 @@
+/* تنسيق مستقل لقسم عرض الشرائح التقديمية في الصفحة الرئيسية */
+.slides-section {
+  padding-bottom: 36px;
+}
+
+.slides-card {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: var(--radius, 16px);
+  padding: 16px;
+  box-shadow: var(--shadow, 0 10px 28px rgba(15, 23, 42, 0.06));
+}
+
+.slides-header {
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.slides-header h2 {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text, #0f172a);
+}
+
+.slides-header p {
+  margin: 0;
+  color: var(--muted, #64748b);
+  font-size: 0.9rem;
+}
+
+.slide-stage {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid var(--border, #e2e8f0);
+  cursor: pointer;
+}
+
+.slide-image {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.slide-toolbar {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.slide-nav-btn {
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border, #e2e8f0);
+  background: var(--surface, #ffffff);
+  color: var(--text, #0f172a);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.slide-nav-btn:hover {
+  background: #f1f5f9;
+  border-color: var(--primary, #4f46e5);
+  color: var(--primary, #4f46e5);
+}
+
+.slide-counter {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--muted, #64748b);
+}
+
+@media (min-width: 640px) {
+  .slides-card {
+    padding: 20px;
+  }
+
+  .slides-header h2 {
+    font-size: 1.35rem;
+  }
+}
