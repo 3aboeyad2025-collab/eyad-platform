@@ -283,6 +283,22 @@ document.addEventListener("DOMContentLoaded", () => {
     if (stage) stage.addEventListener("click", goNext);
   }
 
+  // توحيد مسارات القائمة لتعمل من الجذر ومن المجلدات الفرعية مثل /pages/math.html
+  function resolveNavHref(rawHref, isInsidePages) {
+    const href = String(rawHref || "").trim();
+    if (!href) return "/";
+    if (href === "/" || href === "index.html" || href === "/index.html") {
+      return "/";
+    }
+    if (isInsidePages) {
+      if (href === "/pages/math.html" || href === "pages/math.html") {
+        return "math.html";
+      }
+      return href.replace(/^\/?pages\//, "");
+    }
+    return href.startsWith("/") ? href : `/${href}`;
+  }
+
   // دالة تحديث لغة واتجاه الصفحة والقوائم والروابط الاجتماعية والشرائح
   function renderLanguage(lang) {
     const data = typeof EYAD_DATA !== "undefined" ? EYAD_DATA[lang] : null;
@@ -323,16 +339,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (navContainer && Array.isArray(data.navLinks)) {
       const currentPath = window.location.pathname.toLowerCase();
       const isInsidePages =
-        currentPath.includes("pages/") ||
+        currentPath.includes("/pages/") ||
         currentPath.endsWith("/math.html") ||
         currentPath.endsWith("math.html");
 
       navContainer.innerHTML = data.navLinks
         .map((item) => {
-          let targetHref = item.href;
-          if (isInsidePages && targetHref.startsWith("pages/")) {
-            targetHref = targetHref.replace(/^pages\//, "");
-          }
+          const targetHref = resolveNavHref(item.href, isInsidePages);
           return `
             <li>
               <a href="${targetHref}">
