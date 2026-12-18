@@ -9,7 +9,7 @@ const EYAD_DATA = {
     footerCopy: "© 2026 منصة إياد التعليمية — جميع الحقوق محفوظة",
     navLinks: [
       { icon: "🏠", label: "الرئيسية", href: "/" },
-      { icon: "📐", label: "الرياضيات", href: "/pages/math.html" },
+      { icon: "📐", label: "الرياضيات", href: "/pages/math.html" }
     ],
     mathParts: [],
     infoModalTitle: "منصة إياد التعليمية",
@@ -193,8 +193,8 @@ const EYAD_DATA = {
     heroMathBtn: "Math",
     footerCopy: "© 2026 Eyad Educational Platform — All rights reserved",
     navLinks: [
-  { icon: "🏠", label: "Home", href: "/" },
-  { icon: "📐", label: "Math", href: "/pages/math.html" },
+      { icon: "🏠", label: "Home", href: "/" },
+      { icon: "📐", label: "Math", href: "/pages/math.html" }
     ],
     mathParts: [],
     infoModalTitle: "Eyad Educational Platform",
