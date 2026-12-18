@@ -8,8 +8,9 @@ const EYAD_DATA = {
     heroMathBtn: "الرياضيات",
     footerCopy: "© 2026 منصة إياد التعليمية — جميع الحقوق محفوظة",
     navLinks: [
-      { icon: "🏠", label: "الرئيسية", href: "index.html" },
-      { icon: "📐", label: "الرياضيات", href: "pages/math.html" }
+      { icon: "🏠", label: "الرئيسية", href: "/" },
+      { icon: "📐", label: "الرياضيات", href: "/pages/math.html" }
+      
     ],
     mathParts: [],
     infoModalTitle: "منصة إياد التعليمية",
