@@ -1,238 +1,26 @@
-const EYAD_DATA = {
+const LIBRARY_DATA = {
   ar: {
-    brandName: "منصة إياد",
-    brandTag: "▾",
-    nextLangLabel: "EN",
-    heroTitle: "منصة إياد",
-    heroSubtitle: "مسار الرياضيات",
-    heroMathBtn: "الرياضيات",
-    footerCopy: "© 2026 منصة إياد التعليمية — جميع الحقوق محفوظة",
-    navLinks: [
-      { icon: "🏠", label: "الرئيسية", href: "index.html" },
-      { icon: "📐", label: "الرياضيات", href: "pages/math.html" }
+    booksTitle: "الكتب والأبحاث",
+    bookletsTitle: "الملازم التعليمية",
+    openFileText: "فتح الملف",
+    emptyText: "لا توجد ملفات مضافة حالياً.",
+    books: [
+      { title: "الكتاب المدرسي للرياضيات — الصف الثالث الإعدادي", url: "https://drive.google.com/file/d/1g3D82jg8aCsIxeKhVpfG-9rIijhj8gep/view?usp=drivesdk" }
     ],
-    mathParts: [],
-    infoModalTitle: "منصة إياد التعليمية",
-    infoModalBody: "منصة تعليمية ثنائية اللغة تقدم تدريبات وشروحات منظمة في الجبر والرياضيات للمرحلة الإعدادية بأسلوب تفاعلي متدرج.",
-    infoModalClose: "إغلاق",
-    socialLinks: [
-      { id: "youtube", name: "YouTube", href: "https://youtube.com/@eyadedu?si=hEY4hrB--M40OxQL", type: "external" },
-      { id: "tiktok", name: "TikTok", href: "#", type: "external" },
-      { id: "facebook", name: "Facebook", href: "https://www.facebook.com/share/1ATcucbTHk/", type: "external" },
-      { id: "info", name: "Info", href: "#info", type: "info" }
+    booklets: []
+  },
+  en: {
+    booksTitle: "Books & Research",
+    bookletsTitle: "Educational Booklets",
+    openFileText: "Open File",
+    emptyText: "No files added yet.",
+    books: [
+      { title: "Grade 9 (3rd Prep) Math Textbook", url: "https://drive.google.com/file/d/1g3D82jg8aCsIxeKhVpfG-9rIijhj8gep/view?usp=drivesdk" }
     ],
-    mathCourse: {
-      badge: "مسار الرياضيات التفاعلى • الترم الاول",
-      gradesLabel: "اختر الصف الدراسي:",
-      hintBtn: "💡 تلميح ذكي",
-      stepsBtn: "🪜 الخطوة التالية في الحل",
-      checkBtn: "تحقق",
-      inputPlaceholder: "اكتب إجابتك هنا...",
-      correctMsg: "إجابة ممتازة! أحسنت يا بطل.",
-      wrongMsg: "حاول مرة أخرى، راجع التلميح أو خطوات الحل.",
-      grades: [
-        /* .. بداية المراجعة النهائية الخامس الابتدائى عربى .. */
-        {
-          id: "grad5",
-          shortTitle: "الخامس الابتدائى",
-          title: "الخامس الابتدائى",
-          subtitle: "المراجعة النهائية",
-          lessons: [
-            {
-              id: "p1-l1",
-              title: "القيمة المكانية في الأعداد العشرية",
-              rule: "القيمة المكانية هي خانة الرقم في العدد (آحاد، جزء من عشرة، جزء من مائة، جزء من ألف).",
-              hint: "عدّ الخانات بعد العلامة العشرية: الأولى جزء من عشرة، والثانية جزء من مائة.",
-              steps: [
-                "حدد العلامة العشرية في العدد 2.175.",
-                "الرقم 1 يقع في خانة جزء من عشرة.",
-                "الرقم 7 يقع في خانة جزء من مائة.",
-                "إذن الاختيار الصحيح هو جزء من مائة."
-              ],
-              question: "اختر الإجابة الصحيحة: القيمة المكانية للرقم 7 في العدد 2.175 هي:",
-              options: [
-                { text: "آحاد", isCorrect: false },
-                { text: "جزء من عشرة", isCorrect: false },
-                { text: "جزء من مائة", isCorrect: true },
-                { text: "جزء من ألف", isCorrect: false }
-              ],
-              answer: "جزء من مائة"
-            },
-            {
-              id: "p1-l2",
-              title: "الصيغة الممتدة والقياسية",
-              rule: "نجمع قيم الخانات الصحيحة والعشرية لكتابة العدد بالصيغة القياسية.",
-              hint: "اجمع 30 + 5 للجزء الصحيح، ثم رتب 0.01 و0.004 بعد العلامة العشرية.",
-              steps: [
-                "الجزء الصحيح: 30 + 5 = 35.",
-                "جزء من عشرة غير موجود فيكون 0.",
-                "جزء من مائة هو 1 وجزء من ألف هو 4.",
-                "إذن الناتج هو 35.014."
-              ],
-              question: "30 + 5 + 0.01 + 0.004 =",
-              options: [
-                { text: "35.104", isCorrect: false },
-                { text: "53.014", isCorrect: false },
-                { text: "35.014", isCorrect: true },
-                { text: "35.14", isCorrect: false }
-              ],
-              answer: "35.014"
-            },
-            {
-              id: "p1-l3",
-              title: "تحويل الكسر العادي إلى عشري",
-              rule: "القسمة على 1000 تحرك العلامة العشرية 3 خانات نحو اليسار.",
-              hint: "العدد 842 مكون من 3 أرقام، فضع العلامة قبلها ليصبح 0.842.",
-              steps: [
-                "البسط هو 842 والمقام هو 1,000.",
-                "حرك العلامة العشرية 3 خانات إلى اليسار.",
-                "ينتج الكسر العشري 0.842.",
-                "إذن الاختيار الصحيح هو 0.842."
-              ],
-              question: "842 / 1,000 =",
-              options: [
-                { text: "8.42", isCorrect: false },
-                { text: "84.2", isCorrect: false },
-                { text: "0.428", isCorrect: false },
-                { text: "0.842", isCorrect: true }
-              ],
-              answer: "0.842"
-            },
-            {
-              id: "p1-l4",
-              title: "تكوين الأعداد العشرية",
-              rule: "ضع كل خانة في مكانها الصحيح: الآحاد يسار العلامة، ثم أجزاء العشرة والمائة والألف.",
-              hint: "الآحاد 8، جزء من عشرة 3، جزء من مائة 0، جزء من ألف 9.",
-              steps: [
-                "اكتب 8 في خانة الآحاد.",
-                "اكتب 3 في خانة جزء من عشرة.",
-                "اكتب 0 في خانة جزء من مائة و9 في جزء من ألف.",
-                "إذن العدد هو 8.309."
-              ],
-              question: "العدد: 8 آحاد، و3 أجزاء من عشرة، و9 أجزاء من ألف يُكتب:",
-              options: [
-                { text: "3.809", isCorrect: false },
-                { text: "8.309", isCorrect: true },
-                { text: "8.39", isCorrect: false },
-                { text: "8.390", isCorrect: false }
-              ],
-              answer: "8.309"
-            },
-            {
-              id: "p1-l5",
-              title: "قيمة الرقم في العدد العشري",
-              rule: "قيمة الرقم تساوي قيمته المكانية مضروبة في موقعه.",
-              hint: "الرقم 2 يقع في خانة جزء من عشرة.",
-              steps: [
-                "حدد موقع الرقم 2 في العدد 14.25.",
-                "يقع مباشرة بعد العلامة العشرية في خانة جزء من عشرة.",
-                "قيمته تساوي 0.2.",
-                "إذن الاختيار الصحيح هو 0.2."
-              ],
-              question: "قيمة الرقم 2 في العدد 14.25 تساوي:",
-              options: [
-                { text: "0.02", isCorrect: false },
-                { text: "0.2", isCorrect: true },
-                { text: "2", isCorrect: false },
-                { text: "20", isCorrect: false }
-              ],
-              answer: "0.2"
-            },
-            {
-              id: "p1-l6",
-              title: "الصيغة القياسية للكسور العشرية",
-              rule: "الجزء من ألف يحتاج إلى 3 خانات عشرية بعد العلامة.",
-              hint: "العدد الصحيح 27، و66 جزءاً من ألف تُكتب 0.066.",
-              steps: [
-                "اكتب 27 في الجزء الصحيح.",
-                "اكتب 66 جزءاً من ألف بصورة 0.066.",
-                "اجمع الجزأين معاً.",
-                "إذن العدد هو 27.066."
-              ],
-              question: "سبعة وعشرون، وستة وستون جزءاً من ألف يُكتب بالصيغة القياسية:",
-              options: [
-                { text: "270.66", isCorrect: false },
-                { text: "27.066", isCorrect: true },
-                { text: "66.27", isCorrect: false },
-                { text: "27.66", isCorrect: false }
-              ],
-              answer: "27.066"
-            },
-            {
-              id: "p1-l7",
-              title: "تحديد خانة الجزء من ألف",
-              rule: "الخانة الثالثة بعد العلامة العشرية هي خانة الجزء من ألف.",
-              hint: "في 4.871: الخانة الأولى 8، الثانية 7، الثالثة 1.",
-              steps: [
-                "انظر إلى الأرقام بعد العلامة في 4.871.",
-                "8 جزء من عشرة، 7 جزء من مائة.",
-                "1 يقع في خانة جزء من ألف.",
-                "إذن الرقم هو 1."
-              ],
-              question: "الرقم الموجود في الجزء من الألف في العدد العشري 4.871 هو:",
-              options: [
-                { text: "1", isCorrect: true },
-                { text: "7", isCorrect: false },
-                { text: "8", isCorrect: false },
-                { text: "4", isCorrect: false }
-              ],
-              answer: "1"
-            },
-            {
-              id: "p1-l8",
-              title: "التقريب لأقرب عدد صحيح",
-              rule: "إذا كان رقم جزء من عشرة 5 أو أكثر نضيف 1 للآحاد، وإلا يبقى كما هو.",
-              hint: "في 3.94 رقم جزء من عشرة هو 9.",
-              steps: [
-                "حدد خانة الآحاد وهي 3.",
-                "انظر إلى جزء من عشرة وهو 9 (أكبر من 5).",
-                "أضف 1 إلى 3 ليصبح 4.",
-                "إذن التقريب هو 4."
-              ],
-              question: "3.94 ≈ (لأقرب عدد صحيح):",
-              options: [
-                { text: "3", isCorrect: false },
-                { text: "4", isCorrect: true },
-                { text: "5", isCorrect: false },
-                { text: "9", isCorrect: false }
-              ],
-              answer: "4"
-            },
-            {
-              id: "p1-l9",
-              title: "تقدير الطرح بالتقريب لأقرب جزء من عشرة",
-              rule: "قرّب كل عدد لأقرب جزء من عشرة أولاً ثم اطرح.",
-              hint: "0.82 ≈ 0.8 و0.97 ≈ 1.0.",
-              steps: [
-                "قرّب 0.82 لأقرب جزء من عشرة: 0.8.",
-                "قرّب 0.97 لأقرب جزء من عشرة: 1.0.",
-                "اطرح: 1.0 - 0.8 = 0.2.",
-                "إذن ناتج التقدير هو 0.2."
-              ],
-              question: "ناتج تقدير: 0.82 - 0.97 باستخدام التقريب لأقرب جزء من عشرة هو:",
-              options: [
-                { text: "0.1", isCorrect: false },
-                { text: "0.2", isCorrect: true },
-                { text: "0.5", isCorrect: false },
-                { text: "0.6", isCorrect: false }
-              ],
-              answer: "0.2"
-            },
-            {
-              id: "p1-l10",
-              title: "مقارنة الأعداد العشرية",
-              rule: "قارن خانة بخانة من اليسار، وساوِ عدد الخانات العشرية عند الحاجة.",
-              hint: "قارن 17.482 مع 17.4□2 بعد وضع 0 في جزء من مائة.",
-              steps: [
-                "العدد الصحيح متساوٍ (17) وجزء من عشرة متساوٍ (4).",
-                "في 17.482 نجد 8 في خانة جزء من مائة.",
-                "لجعل 17.4□2 أصغر، يجب أن يكون الرقم أقل من 8.",
-                "من الاختيارات الرقم الأصغر من 8 هو 5."
-              ],
-              question: "الرقم الذي يُوضع مكان المربع لتكون جملة المقارنة: 17.482 > 17.4□2 صحيحة هو:",
-              options: [
-                { text: "9", isCorrect: false },
-                { text: "7", isCorrect: false },
+    booklets: []
+  }
+};
+t: "7", isCorrect: false },
                 { text: "6", isCorrect: false },
                 { text: "5", isCorrect: true }
               ],
