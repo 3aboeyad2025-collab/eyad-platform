@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    modal.innerHTML = `
+      Modal.innerHTML = `
       <div class="info-modal-card">
         <h3>${data.infoModalTitle || ""}</h3>
         <p>${data.infoModalBody || ""}</p>
@@ -60,10 +60,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // دالة توحيد صيغة إجابات الرياضيات (تحويل الأرقام العربية وإزالة المسافات)
   function normalizeMathAnswer(val) {
-    const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
+    const arabicDigits = "0123456789";
     return String(val || "")
       .trim()
-      .replace(/[٠-٩]/g, (d) => String(arabicDigits.indexOf(d)))
+      .replace(/[0-9]/g, (d) => String(arabicDigits.indexOf(d)))
       .replace(/\s+/g, "")
       .toLowerCase();
   }
@@ -152,10 +152,37 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div class="lab-practice-box">
                   <p class="lab-question">${lesson.question || ""}</p>
                   <div class="lab-answer-row">
-                    <input type="text" class="lab-input" id="input-${idx}" placeholder="${course.inputPlaceholder || ""}" autocomplete="off">
-                    <button type="button" class="lab-btn-primary" data-check-answer="${idx}">
-                      ${course.checkBtn || "Check"}
-                    </button>
+                    ${
+                      Array.isArray(lesson.options) && lesson.options.length > 0
+                        ? `
+                          <div class="lab-options-grid" id="options-${idx}" role="radiogroup">
+                            ${lesson.options
+                              .map((opt, oIdx) => {
+                                const text = typeof opt === "string" ? opt : (opt.text || "");
+                                return `
+                                  <button
+                                    type="button"
+                                    class="lab-option-btn"
+                                    data-option-idx="${oIdx}"
+                                    aria-pressed="false"
+                                  >
+                                    ${text}
+                                  </button>
+                                `;
+                              })
+                              .join("")}
+                          </div>
+                          <button type="button" class="lab-btn-primary" data-check-answer="${idx}">
+                            ${course.checkBtn || "Check"}
+                          </button>
+                        `
+                        : `
+                          <input type="text" class="lab-input" id="input-${idx}" placeholder="${course.inputPlaceholder || ""}" autocomplete="off">
+                          <button type="button" class="lab-btn-primary" data-check-answer="${idx}">
+                            ${course.checkBtn || "Check"}
+                          </button>
+                        `
+                    }
                   </div>
                   <p class="lab-feedback" id="feedback-${idx}" aria-live="polite"></p>
                 </div>
@@ -207,14 +234,45 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const checkBtn = container.querySelector(`[data-check-answer="${idx}"]`);
       const inputEl = document.getElementById(`input-${idx}`);
+      const optionsBox = document.getElementById(`options-${idx}`);
       const feedbackEl = document.getElementById(`feedback-${idx}`);
-      if (checkBtn && inputEl && feedbackEl) {
-        const validate = () => {
-          const userVal = normalizeMathAnswer(inputEl.value);
-          const expectedVal = normalizeMathAnswer(lesson.answer);
-          if (!userVal) return;
+      let selectedOptionIndex = null;
 
-          if (userVal === expectedVal) {
+      if (optionsBox && Array.isArray(lesson.options)) {
+        const optionButtons = optionsBox.querySelectorAll(".lab-option-btn");
+        optionButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedOptionIndex = Number(btn.getAttribute("data-option-idx"));
+            optionButtons.forEach((b) => {
+              b.classList.remove("is-selected");
+              b.setAttribute("aria-pressed", "false");
+            });
+            btn.classList.add("is-selected");
+            btn.setAttribute("aria-pressed", "true");
+          });
+        });
+      }
+
+      if (checkBtn && feedbackEl) {
+        const validate = () => {
+          let isCorrect = false;
+
+          if (optionsBox && Array.isArray(lesson.options) && lesson.options.length > 0) {
+            if (selectedOptionIndex === null) return;
+            const chosen = lesson.options[selectedOptionIndex];
+            const chosenText = typeof chosen === "string" ? chosen : (chosen.text || "");
+            isCorrect =
+              typeof chosen === "object" && chosen !== null && "isCorrect" in chosen
+                ? Boolean(chosen.isCorrect)
+                : normalizeMathAnswer(chosenText) === normalizeMathAnswer(lesson.answer);
+          } else if (inputEl) {
+            const userVal = normalizeMathAnswer(inputEl.value);
+            const expectedVal = normalizeMathAnswer(lesson.answer);
+            if (!userVal) return;
+            isCorrect = userVal === expectedVal;
+          }
+
+          if (isCorrect) {
             feedbackEl.textContent = course.correctMsg || "Correct!";
             feedbackEl.className = "lab-feedback is-correct";
           } else {
@@ -224,9 +282,11 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
         checkBtn.addEventListener("click", validate);
-        inputEl.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") validate();
-        });
+        if (inputEl) {
+          inputEl.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") validate();
+          });
+        }
       }
     });
   }
@@ -283,22 +343,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (stage) stage.addEventListener("click", goNext);
   }
 
-  // توحيد مسارات القائمة لتعمل من الجذر ومن المجلدات الفرعية مثل /pages/math.html
-  function resolveNavHref(rawHref, isInsidePages) {
-    const href = String(rawHref || "").trim();
-    if (!href) return "/";
-    if (href === "/" || href === "index.html" || href === "/index.html") {
-      return "/";
-    }
-    if (isInsidePages) {
-      if (href === "/pages/math.html" || href === "pages/math.html") {
-        return "math.html";
-      }
-      return href.replace(/^\/?pages\//, "");
-    }
-    return href.startsWith("/") ? href : `/${href}`;
-  }
-
   // دالة تحديث لغة واتجاه الصفحة والقوائم والروابط الاجتماعية والشرائح
   function renderLanguage(lang) {
     const data = typeof EYAD_DATA !== "undefined" ? EYAD_DATA[lang] : null;
@@ -339,13 +383,16 @@ document.addEventListener("DOMContentLoaded", () => {
     if (navContainer && Array.isArray(data.navLinks)) {
       const currentPath = window.location.pathname.toLowerCase();
       const isInsidePages =
-        currentPath.includes("/pages/") ||
+        currentPath.includes("pages/") ||
         currentPath.endsWith("/math.html") ||
         currentPath.endsWith("math.html");
 
       navContainer.innerHTML = data.navLinks
         .map((item) => {
-          const targetHref = resolveNavHref(item.href, isInsidePages);
+          let targetHref = item.href;
+          if (isInsidePages && targetHref.startsWith("pages/")) {
+            targetHref = targetHref.replace(/^pages\//, "");
+          }
           return `
             <li>
               <a href="${targetHref}">
