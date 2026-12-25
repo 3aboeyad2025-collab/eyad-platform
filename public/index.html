@@ -69,11 +69,37 @@
   <main id="mainContent">
     <section class="hero-section">
       <div class="container hero-box">
-        <h1 data-i18n="heroTitle">منصة إياد</h1>
-        <p data-i18n="heroSub">مسار الرياضيات</p>
+        <h1 data-i18n="heroTitle"> </h1>
+        <p data-i18n="heroSubtitle"></p>
         <a href="pages/math.html" class="btn btn-primary" data-i18n="mathLinkText">الرياضيات</a>
       </div>
     </section>
+    <!-- قسم بطاقتي المكتبة (الكتب والأبحاث / الملازم التعليمية) -->
+<section class="lib-cards-section" id="libCardsSection">
+  <div class="container">
+    <div class="lib-cards-grid">
+      <button type="button" class="lib-promo-card lib-card-books" id="openBooksModal" aria-haspopup="dialog">
+        <span class="lib-card-title" id="booksCardTitle">الكتب والأبحاث</span>
+      </button>
+
+      <button type="button" class="lib-promo-card lib-card-booklets" id="openBookletsModal" aria-haspopup="dialog">
+        <span class="lib-card-title" id="bookletsCardTitle">الملازم التعليمية</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- نافذة عرض الملفات عند الضغط على أي بطاقة -->
+<div class="lib-modal-backdrop" id="libModalBackdrop" role="dialog" aria-modal="true" hidden>
+  <div class="lib-modal-box">
+    <div class="lib-modal-header">
+      <h3 id="libModalTitle"></h3>
+      <button type="button" class="lib-modal-close" id="libModalClose" aria-label="إغلاق">×</button>
+    </div>
+    <div class="lib-modal-body" id="libModalBody"></div>
+  </div>
+</div>
+
     <section class="slides-section" id="religiousSlidesSection" aria-label="العرض التقديمي الديني">
   <div class="container">
     <div class="slides-card" id="religiousSlidesContainer"></div>
@@ -92,7 +118,9 @@
   <script src="data.js"></script>
   <script src="pages/slides-data.js"></script>
   <script src="app.js"></script>
-          
+  <script src="library-data.js"></script>
+  <script src="library-app.js"></script>
+      
   
 </body>
 </html>
