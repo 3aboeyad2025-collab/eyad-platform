@@ -194,7 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
       </section>
     `;
 
-    // تفعيل أزرار التنقل بين الصفوف
+    // تفعيل أزرار التنقل بين الصفوف الثلاثة
     container.querySelectorAll("[data-select-grade]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const selectedId = btn.getAttribute("data-select-grade");
