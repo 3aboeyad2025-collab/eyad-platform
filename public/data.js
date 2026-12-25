@@ -8,21 +8,21 @@ const EYAD_DATA = {
     heroMathBtn: "الرياضيات",
     footerCopy: "© 2026 منصة إياد التعليمية — جميع الحقوق محفوظة",
     navLinks: [
-      { icon: "🏠", label: "الرئيسية", href: "/" },
-      { icon: "📐", label: "الرياضيات", href: "/pages/math.html" }
+      { icon: "🏠", label: "الرئيسية", href: "index.html" },
+      { icon: "📐", label: "الرياضيات", href: "pages/math.html" }
     ],
     mathParts: [],
     infoModalTitle: "منصة إياد التعليمية",
     infoModalBody: "منصة تعليمية ثنائية اللغة تقدم تدريبات وشروحات منظمة في الجبر والرياضيات للمرحلة الإعدادية بأسلوب تفاعلي متدرج.",
     infoModalClose: "إغلاق",
     socialLinks: [
-      { id: "youtube", name: "YouTube", href: "#", type: "external" },
+      { id: "youtube", name: "YouTube", href: "https://youtube.com/@eyadedu?si=hEY4hrB--M40OxQL", type: "external" },
       { id: "tiktok", name: "TikTok", href: "#", type: "external" },
-      { id: "facebook", name: "Facebook", href: "#", type: "external" },
+      { id: "facebook", name: "Facebook", href: "https://www.facebook.com/share/1ATcucbTHk/", type: "external" },
       { id: "info", name: "Info", href: "#info", type: "info" }
     ],
     mathCourse: {
-      badge: "مسار الجبر التفاعلي • المرحلة الإعدادية",
+      badge: "مسار الرياضيات التفاعلى • الترم الاول",
       gradesLabel: "اختر الصف الدراسي:",
       hintBtn: "💡 تلميح ذكي",
       stepsBtn: "🪜 الخطوة التالية في الحل",
@@ -31,342 +31,446 @@ const EYAD_DATA = {
       correctMsg: "إجابة ممتازة! أحسنت يا بطل.",
       wrongMsg: "حاول مرة أخرى، راجع التلميح أو خطوات الحل.",
       grades: [
+        /* .. بداية المراجعة النهائية الخامس الابتدائى عربى .. */
         {
-          id: "prep1",
-          shortTitle: "الأول الإعدادي",
-          title: "الصف الأول الإعدادي",
-          subtitle: "التأسيس: الإشارات والحدود الجبرية والمعادلات البسيطة",
+          id: "grad5",
+          shortTitle: "الخامس الابتدائى",
+          title: "الخامس الابتدائى",
+          subtitle: "المراجعة النهائية",
           lessons: [
             {
               id: "p1-l1",
-              level: "الدرس 1 • قاعدة الإشارات",
-              title: "العمليات على الأعداد الصحيحة (موجب وسالب)",
-              rule: "عند جمع عددين مختلفين في الإشارة: نأخذ إشارة العدد الأكبر (كقيمة مطلقة) ونطرح العددين.",
-              hint: "في المسألة (-12) + 7: العدد 12 أكبر من 7 وإشارته سالبة، إذن الناتج سالب.",
+              title: "القيمة المكانية في الأعداد العشرية",
+              rule: "القيمة المكانية هي خانة الرقم في العدد (آحاد، جزء من عشرة، جزء من مائة، جزء من ألف).",
+              hint: "عدّ الخانات بعد العلامة العشرية: الأولى جزء من عشرة، والثانية جزء من مائة.",
               steps: [
-                "الخطوة 1: نحدد إشارة العدد الأكبر في (-12) + 7 وهي الإشارة السالبة (-).",
-                "الخطوة 2: نطرح العدد الأصغر من الأكبر: 12 - 7 = 5.",
-                "الخطوة 3: نضع الإشارة السالبة أمام الناتج فيصبح (-5)."
+                "حدد العلامة العشرية في العدد 2.175.",
+                "الرقم 1 يقع في خانة جزء من عشرة.",
+                "الرقم 7 يقع في خانة جزء من مائة.",
+                "إذن الاختيار الصحيح هو جزء من مائة."
               ],
-              question: "احسب ناتج: (-12) + 7 = ؟",
-              answer: "-5"
+              question: "اختر الإجابة الصحيحة: القيمة المكانية للرقم 7 في العدد 2.175 هي:",
+              options: [
+                { text: "آحاد", isCorrect: false },
+                { text: "جزء من عشرة", isCorrect: false },
+                { text: "جزء من مائة", isCorrect: true },
+                { text: "جزء من ألف", isCorrect: false }
+              ],
+              answer: "جزء من مائة"
             },
             {
               id: "p1-l2",
-              level: "الدرس 2 • الحدود الجبرية",
-              title: "جمع وطرح الحدود الجبرية المتشابهة",
-              rule: "نجمع أو نطرح المعاملات فقط للحدود التي لها نفس الرمز ونفس الأس، ويبقى الرمز كما هو.",
-              hint: "اجمع المعاملات العددية أولاً: 4 + 3 - 2 ثم ضع الرمز (س).",
+              title: "الصيغة الممتدة والقياسية",
+              rule: "نجمع قيم الخانات الصحيحة والعشرية لكتابة العدد بالصيغة القياسية.",
+              hint: "اجمع 30 + 5 للجزء الصحيح، ثم رتب 0.01 و0.004 بعد العلامة العشرية.",
               steps: [
-                "الخطوة 1: نجمع المعاملات المتشابهة: (4 + 3 - 2) س.",
-                "الخطوة 2: نحسب ما داخل القوس: 4 + 3 = 7، ثم 7 - 2 = 5.",
-                "الخطوة 3: الناتج النهائي هو 5س."
+                "الجزء الصحيح: 30 + 5 = 35.",
+                "جزء من عشرة غير موجود فيكون 0.",
+                "جزء من مائة هو 1 وجزء من ألف هو 4.",
+                "إذن الناتج هو 35.014."
               ],
-              question: "بسّط المقدار: 4س + 3س - 2س = ؟ (اكتب الناتج مثل 5س)",
-              answer: "5س"
+              question: "30 + 5 + 0.01 + 0.004 =",
+              options: [
+                { text: "35.104", isCorrect: false },
+                { text: "53.014", isCorrect: false },
+                { text: "35.014", isCorrect: true },
+                { text: "35.14", isCorrect: false }
+              ],
+              answer: "35.014"
             },
             {
               id: "p1-l3",
-              level: "الدرس 3 • المعادلة الخطية",
-              title: "حل معادلة الدرجة الأولى في مجهول واحد",
-              rule: "ننقل العدد المجموع أو المطروح إلى الطرف الآخر بعكس إشارته، ثم نقسم على معامل المجهول.",
-              hint: "انقل (+3) إلى الطرف الآخر ليصبح 11 - 3 = 8، ثم اقسم على 2.",
+              title: "تحويل الكسر العادي إلى عشري",
+              rule: "القسمة على 1000 تحرك العلامة العشرية 3 خانات نحو اليسار.",
+              hint: "العدد 842 مكون من 3 أرقام، فضع العلامة قبلها ليصبح 0.842.",
               steps: [
-                "الخطوة 1: ننقل (+3) للطرف الآخر بعكس الإشارة: 2س = 11 - 3.",
-                "الخطوة 2: نبسط الطرف الأيسر: 2س = 8.",
-                "الخطوة 3: نقسم الطرفين على 2: س = 8 ÷ 2 = 4."
+                "البسط هو 842 والمقام هو 1,000.",
+                "حرك العلامة العشرية 3 خانات إلى اليسار.",
+                "ينتج الكسر العشري 0.842.",
+                "إذن الاختيار الصحيح هو 0.842."
               ],
-              question: "إذا كان: 2س + 3 = 11 ، فما قيمة س ؟",
+              question: "842 / 1,000 =",
+              options: [
+                { text: "8.42", isCorrect: false },
+                { text: "84.2", isCorrect: false },
+                { text: "0.428", isCorrect: false },
+                { text: "0.842", isCorrect: true }
+              ],
+              answer: "0.842"
+            },
+            {
+              id: "p1-l4",
+              title: "تكوين الأعداد العشرية",
+              rule: "ضع كل خانة في مكانها الصحيح: الآحاد يسار العلامة، ثم أجزاء العشرة والمائة والألف.",
+              hint: "الآحاد 8، جزء من عشرة 3، جزء من مائة 0، جزء من ألف 9.",
+              steps: [
+                "اكتب 8 في خانة الآحاد.",
+                "اكتب 3 في خانة جزء من عشرة.",
+                "اكتب 0 في خانة جزء من مائة و9 في جزء من ألف.",
+                "إذن العدد هو 8.309."
+              ],
+              question: "العدد: 8 آحاد، و3 أجزاء من عشرة، و9 أجزاء من ألف يُكتب:",
+              options: [
+                { text: "3.809", isCorrect: false },
+                { text: "8.309", isCorrect: true },
+                { text: "8.39", isCorrect: false },
+                { text: "8.390", isCorrect: false }
+              ],
+              answer: "8.309"
+            },
+            {
+              id: "p1-l5",
+              title: "قيمة الرقم في العدد العشري",
+              rule: "قيمة الرقم تساوي قيمته المكانية مضروبة في موقعه.",
+              hint: "الرقم 2 يقع في خانة جزء من عشرة.",
+              steps: [
+                "حدد موقع الرقم 2 في العدد 14.25.",
+                "يقع مباشرة بعد العلامة العشرية في خانة جزء من عشرة.",
+                "قيمته تساوي 0.2.",
+                "إذن الاختيار الصحيح هو 0.2."
+              ],
+              question: "قيمة الرقم 2 في العدد 14.25 تساوي:",
+              options: [
+                { text: "0.02", isCorrect: false },
+                { text: "0.2", isCorrect: true },
+                { text: "2", isCorrect: false },
+                { text: "20", isCorrect: false }
+              ],
+              answer: "0.2"
+            },
+            {
+              id: "p1-l6",
+              title: "الصيغة القياسية للكسور العشرية",
+              rule: "الجزء من ألف يحتاج إلى 3 خانات عشرية بعد العلامة.",
+              hint: "العدد الصحيح 27، و66 جزءاً من ألف تُكتب 0.066.",
+              steps: [
+                "اكتب 27 في الجزء الصحيح.",
+                "اكتب 66 جزءاً من ألف بصورة 0.066.",
+                "اجمع الجزأين معاً.",
+                "إذن العدد هو 27.066."
+              ],
+              question: "سبعة وعشرون، وستة وستون جزءاً من ألف يُكتب بالصيغة القياسية:",
+              options: [
+                { text: "270.66", isCorrect: false },
+                { text: "27.066", isCorrect: true },
+                { text: "66.27", isCorrect: false },
+                { text: "27.66", isCorrect: false }
+              ],
+              answer: "27.066"
+            },
+            {
+              id: "p1-l7",
+              title: "تحديد خانة الجزء من ألف",
+              rule: "الخانة الثالثة بعد العلامة العشرية هي خانة الجزء من ألف.",
+              hint: "في 4.871: الخانة الأولى 8، الثانية 7، الثالثة 1.",
+              steps: [
+                "انظر إلى الأرقام بعد العلامة في 4.871.",
+                "8 جزء من عشرة، 7 جزء من مائة.",
+                "1 يقع في خانة جزء من ألف.",
+                "إذن الرقم هو 1."
+              ],
+              question: "الرقم الموجود في الجزء من الألف في العدد العشري 4.871 هو:",
+              options: [
+                { text: "1", isCorrect: true },
+                { text: "7", isCorrect: false },
+                { text: "8", isCorrect: false },
+                { text: "4", isCorrect: false }
+              ],
+              answer: "1"
+            },
+            {
+              id: "p1-l8",
+              title: "التقريب لأقرب عدد صحيح",
+              rule: "إذا كان رقم جزء من عشرة 5 أو أكثر نضيف 1 للآحاد، وإلا يبقى كما هو.",
+              hint: "في 3.94 رقم جزء من عشرة هو 9.",
+              steps: [
+                "حدد خانة الآحاد وهي 3.",
+                "انظر إلى جزء من عشرة وهو 9 (أكبر من 5).",
+                "أضف 1 إلى 3 ليصبح 4.",
+                "إذن التقريب هو 4."
+              ],
+              question: "3.94 ≈ (لأقرب عدد صحيح):",
+              options: [
+                { text: "3", isCorrect: false },
+                { text: "4", isCorrect: true },
+                { text: "5", isCorrect: false },
+                { text: "9", isCorrect: false }
+              ],
               answer: "4"
-            }
-          ]
-        },
-        {
-          id: "prep2",
-          shortTitle: "الثاني الإعدادي",
-          title: "الصف الثاني الإعدادي",
-          subtitle: "الأسس الصحيحة، التحليل بإخراج العامل المشترك، والفرق بين مربعين",
-          lessons: [
-            {
-              id: "p2-l1",
-              level: "الدرس 1 • قوانين الأسس",
-              title: "ضرب وقسمة القوى الصحيحة لنفس الأساس",
-              rule: "عند ضرب قوتين لهما نفس الأساس نجمع الأسس، وعند قسمتهما نطرح الأسس.",
-              hint: "اجمع الأسين في البسط أولاً: 2 + 3 = 5، ثم اطرح أس المقام: 5 - 1.",
-              steps: [
-                "الخطوة 1: نجمع أسس الضرب في البسط: س² × س³ = س⁵.",
-                "الخطوة 2: نقسم على س: س⁵ ÷ س¹ = س^(5 - 1).",
-                "الخطوة 3: الناتج هو س⁴ (اكتبها س4)."
-              ],
-              question: "بسّط: (س² × س³) ÷ س = ؟ (اكتب الناتج مثل س4)",
-              answer: "س4"
             },
             {
-              id: "p2-l2",
-              level: "الدرس 2 • العامل المشترك",
-              title: "التحليل بإخراج العامل المشترك الأعلى (ع.م.أ)",
-              rule: "نخرج أكبر عامل مشترك بين المعاملات وأصغر أس للرمز المشترك، ثم نقسم كل حد عليه.",
-              hint: "العامل المشترك بين 6س² و 9س هو 3س؛ اقسم 9س على 3س لتحصل على العدد داخل القوس.",
+              id: "p1-l9",
+              title: "تقدير الطرح بالتقريب لأقرب جزء من عشرة",
+              rule: "قرّب كل عدد لأقرب جزء من عشرة أولاً ثم اطرح.",
+              hint: "0.82 ≈ 0.8 و0.97 ≈ 1.0.",
               steps: [
-                "الخطوة 1: نحدد العامل المشترك الأعلى للمقدار 6س² + 9س وهو 3س.",
-                "الخطوة 2: نقسم 6س² ÷ 3س = 2س، و 9س ÷ 3س = 3.",
-                "الخطوة 3: نكتب المقدار على صورة 3س(2س + 3)، والحد الثاني داخل القوس هو 3."
+                "قرّب 0.82 لأقرب جزء من عشرة: 0.8.",
+                "قرّب 0.97 لأقرب جزء من عشرة: 1.0.",
+                "اطرح: 1.0 - 0.8 = 0.2.",
+                "إذن ناتج التقدير هو 0.2."
               ],
-              question: "في تحليل 6س² + 9س = 3س(2س + ؟) ما العدد الناقص؟",
-              answer: "3"
+              question: "ناتج تقدير: 0.82 - 0.97 باستخدام التقريب لأقرب جزء من عشرة هو:",
+              options: [
+                { text: "0.1", isCorrect: false },
+                { text: "0.2", isCorrect: true },
+                { text: "0.5", isCorrect: false },
+                { text: "0.6", isCorrect: false }
+              ],
+              answer: "0.2"
             },
             {
-              id: "p2-l3",
-              level: "الدرس 3 • الفرق بين مربعين",
-              title: "تحليل مقدار على صورة فرق بين مربعين",
-              rule: "س² - أ² = (س - أ)(س + أ)، حيث نأخذ الجذر التربيعي لكل حد.",
-              hint: "الجذر التربيعي لـ 25 هو 5، إذن القوسان هما (س - 5)(س + 5).",
+              id: "p1-l10",
+              title: "مقارنة الأعداد العشرية",
+              rule: "قارن خانة بخانة من اليسار، وساوِ عدد الخانات العشرية عند الحاجة.",
+              hint: "قارن 17.482 مع 17.4□2 بعد وضع 0 في جزء من مائة.",
               steps: [
-                "الخطوة 1: نلاحظ أن س² - 25 فرق بين مربعين.",
-                "الخطوة 2: الجذر التربيعي لـ س² هو س، ولـ 25 هو 5.",
-                "الخطوة 3: التحليل هو (س - 5)(س + 5)؛ اكتبها بدون مسافات (س-5)(س+5)."
+                "العدد الصحيح متساوٍ (17) وجزء من عشرة متساوٍ (4).",
+                "في 17.482 نجد 8 في خانة جزء من مائة.",
+                "لجعل 17.4□2 أصغر، يجب أن يكون الرقم أقل من 8.",
+                "من الاختيارات الرقم الأصغر من 8 هو 5."
               ],
-              question: "حلل: س² - 25 = ؟ (اكتبها مثل (س-5)(س+5))",
-              answer: "(س-5)(س+5)"
-            }
-          ]
-        },
-        {
-          id: "prep3",
-          shortTitle: "الثالث الإعدادي",
-          title: "الصف الثالث الإعدادي",
-          subtitle: "المعادلات التربيعية، التناسب، والدوال الجبرية",
-          lessons: [
-            {
-              id: "p3-l1",
-              level: "الدرس 1 • المعادلة التربيعية",
-              title: "حل معادلة الدرجة الثانية بالتحليل",
-              rule: "نجعل المعادلة صفراً ثم نحلل المقدار إلى قوسين ونساوي كل قوس بالصفر.",
-              hint: "عددان حاصل ضربهما 6 ومجموعهما 5 هما 2 و 3.",
-              steps: [
-                "الخطوة 1: نحلل س² - 5س + 6 = 0 إلى (س - 2)(س - 3) = 0.",
-                "الخطوة 2: إما س - 2 = 0 ومنها س = 2، أو س - 3 = 0 ومنها س = 3.",
-                "الخطوة 3: مجموع جذري المعادلة هو 2 + 3 = 5."
+              question: "الرقم الذي يُوضع مكان المربع لتكون جملة المقارنة: 17.482 > 17.4□2 صحيحة هو:",
+              options: [
+                { text: "9", isCorrect: false },
+                { text: "7", isCorrect: false },
+                { text: "6", isCorrect: false },
+                { text: "5", isCorrect: true }
               ],
-              question: "إذا كان س² - 5س + 6 = 0 ، فما مجموع جذري المعادلة؟",
               answer: "5"
             },
             {
-              id: "p3-l2",
-              level: "الدرس 2 • التناسب",
-              title: "إيجاد قيمة مجهول في تناسب بسيط",
-              rule: "في التناسب أ / ب = جـ / د يكون حاصل ضرب الطرفين يساوي حاصل ضرب الوسطين.",
-              hint: "س / 6 = 2 / 3 إذن 3 × س = 6 × 2 = 12.",
+              id: "p1-l11",
+              title: "قيمة الرقم في خانة الجزء من ألف",
+              rule: "قيمة 0.004 تعني أن الرقم 4 يقع في خانة جزء من ألف.",
+              hint: "ابحث عن العدد الذي فيه 4 في الخانة الثالثة بعد العلامة.",
               steps: [
-                "الخطوة 1: نطبق قاعدة ضرب الطرفين والوسطين: 3س = 6 × 2.",
-                "الخطوة 2: نبسط الطرف الأيمن: 3س = 12.",
-                "الخطوة 3: نقسم على 3: س = 12 ÷ 3 = 4."
+                "في 0.415 الرقم 4 في جزء من عشرة.",
+                "في 4.015 الرقم 4 في الآحاد.",
+                "في 0.541 الرقم 4 في جزء من مائة.",
+                "في 0.154 الرقم 4 في جزء من ألف وقيمته 0.004."
               ],
-              question: "إذا كان س ÷ 6 = 2 ÷ 3 ، فما قيمة س ؟",
-              answer: "4"
+              question: "أي الأعداد التالية تكون فيه قيمة الرقم 4 تساوي 0.004؟",
+              options: [
+                { text: "0.415", isCorrect: false },
+                { text: "4.015", isCorrect: false },
+                { text: "0.541", isCorrect: false },
+                { text: "0.154", isCorrect: true }
+              ],
+              answer: "0.154"
             },
             {
-              id: "p3-l3",
-              level: "الدرس 3 • قيمة الدالة",
-              title: "تعويض قيمة عددية في دالة خطية",
-              rule: "لإيجاد د(أ)، نستبدل كل (س) في قاعدة الدالة بالعدد (أ) ونحسب الناتج.",
-              hint: "عوض عن س بـ 3 في 2س + 1: 2(3) + 1.",
+              id: "p1-l12",
+              title: "التقدير من خلال أول رقم من اليسار",
+              rule: "استبدل كل الأرقام بعد أول رقم من اليسار بأصفار ثم اجمع.",
+              hint: "24.15 تصبح 20 و25.9 تصبح 20.",
               steps: [
-                "الخطوة 1: نعوض عن س = 3 في د(س) = 2س + 1.",
-                "الخطوة 2: نضرب أولاً: 2 × 3 = 6.",
-                "الخطوة 3: نجمع: 6 + 1 = 7."
+                "أول رقم من اليسار في 24.15 هو 2 فتقديره 20.",
+                "أول رقم من اليسار في 25.9 هو 2 فتقديره 20.",
+                "اجمع: 20 + 20 = 40.",
+                "إذن الاختيار الصحيح هو 40."
               ],
-              question: "إذا كانت د(س) = 2س + 1 ، أوجد قيمة د(3)؟",
-              answer: "7"
-            }
-          ]
-        }
-      ]
-    }
-  },
-  en: {
-    brandName: "Eyad Platform",
-    brandTag: "▾",
-    nextLangLabel: "AR",
-    heroTitle: "Eyad Platform",
-    heroSubtitle: "Mathematics Track",
-    heroMathBtn: "Math",
-    footerCopy: "© 2026 Eyad Educational Platform — All rights reserved",
-    navLinks: [
-      { icon: "🏠", label: "Home", href: "/" },
-      { icon: "📐", label: "Math", href: "/pages/math.html" }
-    ],
-    mathParts: [],
-    infoModalTitle: "Eyad Educational Platform",
-    infoModalBody: "A bilingual educational platform offering structured practice and lessons in middle-school Algebra and Math.",
-    infoModalClose: "Close",
-    socialLinks: [
-      { id: "youtube", name: "YouTube", href: "#", type: "external" },
-      { id: "tiktok", name: "TikTok", href: "#", type: "external" },
-      { id: "facebook", name: "Facebook", href: "#", type: "external" },
-      { id: "info", name: "Info", href: "#info", type: "info" }
-    ],
-    mathCourse: {
-      badge: "Interactive Algebra Track • Prep Stage",
-      gradesLabel: "Select Grade:",
-      hintBtn: "💡 Smart Hint",
-      stepsBtn: "🪜 Reveal Next Step",
-      checkBtn: "Check",
-      inputPlaceholder: "Type your answer...",
-      correctMsg: "Excellent! Spot on.",
-      wrongMsg: "Try again — check the hint or reveal a step.",
-      grades: [
-        {
-          id: "prep1",
-          shortTitle: "1st Prep",
-          title: "1st Prep (Grade 7)",
-          subtitle: "Foundations: Signed Numbers, Like Terms & Linear Equations",
-          lessons: [
-            {
-              id: "p1-l1",
-              level: "Lesson 1 • Sign Rules",
-              title: "Operations on Integers (Positive & Negative)",
-              rule: "When adding two numbers with different signs: keep the sign of the larger absolute value and subtract.",
-              hint: "In (-12) + 7: 12 is larger than 7 and has a minus sign, so the result is negative.",
-              steps: [
-                "Step 1: Identify the sign of the larger value in (-12) + 7, which is (-).",
-                "Step 2: Subtract the smaller value from the larger: 12 - 7 = 5.",
-                "Step 3: Keep the negative sign to get (-5)."
+              question: "ناتج تقدير: 24.15 + 25.9 باستخدام التقدير من خلال أول رقم من جهة اليسار هو:",
+              options: [
+                { text: "40", isCorrect: true },
+                { text: "50.05", isCorrect: false },
+                { text: "49.195", isCorrect: false },
+                { text: "49", isCorrect: false }
               ],
-              question: "Calculate: (-12) + 7 = ?",
-              answer: "-5"
+              answer: "40"
             },
             {
-              id: "p1-l2",
-              level: "Lesson 2 • Algebraic Terms",
-              title: "Adding & Subtracting Like Algebraic Terms",
-              rule: "Add or subtract only the coefficients of terms that share the exact same variable and exponent.",
-              hint: "Combine the coefficients first: 4 + 3 - 2, then keep x.",
+              id: "p1-l13",
+              title: "القيمة العددية المميزة للكسور العشرية",
+              rule: "القيم المميزة الشائعة هي 0، 0.5، 1.",
+              hint: "0.9 قريبة جداً من 1.",
               steps: [
-                "Step 1: Group the coefficients: (4 + 3 - 2)x.",
-                "Step 2: Compute inside brackets: 4 + 3 = 7, then 7 - 2 = 5.",
-                "Step 3: Final simplified term is 5x."
+                "قارن 0.9 بالمعايير 0 و0.5 و1.",
+                "الفرق بين 0.9 و1 هو 0.1 فقط.",
+                "إذن القيمة العددية المميزة هي 1.",
+                "اختر 1."
               ],
-              question: "Simplify: 4x + 3x - 2x = ? (e.g. 5x)",
-              answer: "5x"
+              question: "القيمة العددية المميزة للكسر العشري 0.9 هي:",
+              options: [
+                { text: "1", isCorrect: true },
+                { text: "9", isCorrect: false },
+                { text: "0", isCorrect: false },
+                { text: "0.5", isCorrect: false }
+              ],
+              answer: "1"
             },
             {
-              id: "p1-l3",
-              level: "Lesson 3 • Linear Equation",
-              title: "Solving a First-Degree Equation in One Variable",
-              rule: "Move the constant to the other side with the opposite sign, then divide by the variable's coefficient.",
-              hint: "Move +3 to the other side as 11 - 3 = 8, then divide by 2.",
+              id: "p1-l14",
+              title: "العدد في منتصف المسافة",
+              rule: "العدد الواقع بين 5.2 و5.3 هو 5.25 (منتصف جزء من عشرة).",
+              hint: "أضف صفراً ليصبحا 5.20 و5.30.",
               steps: [
-                "Step 1: Subtract 3 from both sides: 2x = 11 - 3.",
-                "Step 2: Simplify the right side: 2x = 8.",
-                "Step 3: Divide both sides by 2: x = 8 ÷ 2 = 4."
+                "اكتب 5.2 بصورة 5.20 و5.3 بصورة 5.30.",
+                "المنتصف بين 20 و30 هو 25.",
+                "إذن العدد هو 5.25.",
+                "اختر 5.25."
               ],
-              question: "If 2x + 3 = 11, what is the value of x?",
-              answer: "4"
-            }
-          ]
-        },
-        {
-          id: "prep2",
-          shortTitle: "2nd Prep",
-          title: "2nd Prep (Grade 8)",
-          subtitle: "Integer Exponents, Common Factor & Difference of Squares",
-          lessons: [
-            {
-              id: "p2-l1",
-              level: "Lesson 1 • Exponent Rules",
-              title: "Multiplying and Dividing Powers with Same Base",
-              rule: "When multiplying powers with the same base, add the exponents; when dividing, subtract the exponents.",
-              hint: "Add the numerator exponents first: 2 + 3 = 5, then subtract 1.",
-              steps: [
-                "Step 1: Add exponents in the numerator: x² × x³ = x⁵.",
-                "Step 2: Divide by x: x⁵ ÷ x¹ = x^(5 - 1).",
-                "Step 3: The result is x⁴ (write as x4)."
+              question: "العدد الذي يقع في منتصف المسافة بين العددين: 5.2 ، 5.3 هو:",
+              options: [
+                { text: "5.21", isCorrect: false },
+                { text: "5.25", isCorrect: true },
+                { text: "5.24", isCorrect: false },
+                { text: "5.25", isCorrect: true }
               ],
-              question: "Simplify: (x² × x³) ÷ x = ? (write like x4)",
-              answer: "x4"
+              answer: "5.25"
             },
             {
-              id: "p2-l2",
-              level: "Lesson 2 • Common Factor",
-              title: "Factoring Out the Greatest Common Factor (GCF)",
-              rule: "Factor out the greatest common coefficient and lowest power of the common variable, then divide each term.",
-              hint: "The GCF of 6x² and 9x is 3x; divide 9x by 3x to get the second term inside parentheses.",
+              id: "p1-l15",
+              title: "التقريب لأقرب جزء من مائة",
+              rule: "انظر إلى رقم جزء من ألف: إذا كان 5 أو أكثر نضيف 1 إلى جزء من مائة.",
+              hint: "في 18.585 رقم جزء من ألف هو 5.",
               steps: [
-                "Step 1: Identify the GCF of 6x² + 9x, which is 3x.",
-                "Step 2: Divide 6x² ÷ 3x = 2x, and 9x ÷ 3x = 3.",
-                "Step 3: Write as 3x(2x + 3); the missing number is 3."
+                "حدد خانة جزء من مائة وهي 8.",
+                "انظر إلى جزء من ألف وهو 5.",
+                "أضف 1 إلى 8 ليصبح 9.",
+                "إذن الناتج هو 18.59."
               ],
-              question: "In factoring 6x² + 9x = 3x(2x + ?), what is the missing number?",
+              question: "18.585 ≈ (لأقرب جزء من مائة):",
+              options: [
+                { text: "18.58", isCorrect: false },
+                { text: "18", isCorrect: false },
+                { text: "18.59", isCorrect: true },
+                { text: "19", isCorrect: false }
+              ],
+              answer: "18.59"
+            },
+            {
+              id: "p1-l16",
+              title: "قيمة الرقم في خانة الآحاد",
+              rule: "قيمة أي رقم في خانة الآحاد تساوي الرقم نفسه.",
+              hint: "خانة الآحاد هي أول خانة يسار العلامة العشرية.",
+              steps: [
+                "القيمة المكانية للرقم 3 هي آحاد.",
+                "قيمة الرقم في الآحاد = الرقم × 1.",
+                "3 × 1 = 3.",
+                "إذن الاختيار الصحيح هو 3."
+              ],
+              question: "إذا كانت القيمة المكانية للرقم 3 هي آحاد، فإن قيمته تساوي:",
+              options: [
+                { text: "0.03", isCorrect: false },
+                { text: "0.3", isCorrect: false },
+                { text: "3", isCorrect: true },
+                { text: "30", isCorrect: false }
+              ],
               answer: "3"
             },
             {
-              id: "p2-l3",
-              level: "Lesson 3 • Difference of Squares",
-              title: "Factoring a Difference of Two Squares",
-              rule: "x² - a² = (x - a)(x + a) by taking the square root of each term.",
-              hint: "The square root of 25 is 5, giving (x - 5)(x + 5).",
+              id: "p1-l17",
+              title: "التمييز بين المعادلة والتعبير الرياضي",
+              rule: "المعادلة هي جملة رياضية تحتوي على علامة يساوي (=)، بينما التعبير الرياضي لا يحتوي عليها.",
+              hint: "لاحظ وجود علامة (=) في الجملة: 8.03 + a = 25.91.",
               steps: [
-                "Step 1: Recognize x² - 25 as a difference of two squares.",
-                "Step 2: Square root of x² is x, and square root of 25 is 5.",
-                "Step 3: Factored form is (x - 5)(x + 5) (write without spaces: (x-5)(x+5))."
+                "اقرأ الجملة الرياضية: 8.03 + a = 25.91.",
+                "الجملة تحتوي على طرفين تفصل بينهما علامة يساوي (=).",
+                "أي جملة رياضية تحتوي على (=) تُسمى معادلة.",
+                "إذن الاختيار الصحيح هو معادلة."
               ],
-              question: "Factor: x² - 25 = ? (write like (x-5)(x+5))",
-              answer: "(x-5)(x+5)"
-            }
-          ]
-        },
-        {
-          id: "prep3",
-          shortTitle: "3rd Prep",
-          title: "3rd Prep (Grade 9)",
-          subtitle: "Quadratic Equations, Proportions & Algebraic Functions",
-          lessons: [
-            {
-              id: "p3-l1",
-              level: "Lesson 1 • Quadratic Equation",
-              title: "Solving a Quadratic Equation by Factoring",
-              rule: "Set the equation to zero, factor into two binomials, and set each factor to zero.",
-              hint: "Two numbers whose product is 6 and sum is 5 are 2 and 3.",
-              steps: [
-                "Step 1: Factor x² - 5x + 6 = 0 into (x - 2)(x - 3) = 0.",
-                "Step 2: Either x - 2 = 0 (x = 2) or x - 3 = 0 (x = 3).",
-                "Step 3: Sum of the roots is 2 + 3 = 5."
+              question: "الجملة الرياضية: 8.03 + a = 25.91 تمثل:",
+              options: [
+                { text: "متغيراً", isCorrect: false },
+                { text: "تعبيراً رياضياً", isCorrect: false },
+                { text: "معادلة", isCorrect: true },
+                { text: "غير ذلك", isCorrect: false }
               ],
-              question: "If x² - 5x + 6 = 0, what is the sum of its roots?",
-              answer: "5"
+              answer: "معادلة"
             },
             {
-              id: "p3-l2",
-              level: "Lesson 2 • Proportions",
-              title: "Finding an Unknown in a Proportion",
-              rule: "In a / b = c / d, cross-multiplication gives a × d = b × c.",
-              hint: "x / 6 = 2 / 3 means 3x = 6 × 2 = 12.",
+              id: "p1-l18",
+              title: "إيجاد العدد من عوامله الأولية",
+              rule: "لإيجاد العدد بمعلومية عوامله الأولية نضرب جميع العوامل معاً.",
+              hint: "اضرب 5 × 2 × 2.",
               steps: [
-                "Step 1: Cross-multiply: 3x = 6 × 2.",
-                "Step 2: Simplify the right side: 3x = 12.",
-                "Step 3: Divide by 3: x = 12 ÷ 3 = 4."
+                "العوامل الأولية المعطاة هي 5، 2، 2.",
+                "اضرب: 5 × 2 = 10.",
+                "اضرب الناتج في العامل المتبقي: 10 × 2 = 20.",
+                "إذن العدد هو 20."
               ],
-              question: "If x / 6 = 2 / 3, what is the value of x?",
-              answer: "4"
+              question: "العدد الذي عوامله الأولية: 5 ، 2 ، 2 هو:",
+              options: [
+                { text: "20", isCorrect: true },
+                { text: "30", isCorrect: false },
+                { text: "9", isCorrect: false },
+                { text: "15", isCorrect: false }
+              ],
+              answer: "20"
             },
             {
-              id: "p3-l3",
-              level: "Lesson 3 • Function Value",
-              title: "Evaluating a Linear Function at a Given Value",
-              rule: "To find f(a), substitute x with a in the function rule and simplify.",
-              hint: "Substitute x = 3 into 2x + 1: 2(3) + 1.",
+              id: "p1-l19",
+              title: "مقارنة الأعداد العشرية",
+              rule: "ساوِ عدد الخانات العشرية بإضافة أصفار على اليمين ثم قارن من اليسار.",
+              hint: "اكتب 5.9 بصورة 5.900 ثم قارنها مع 5.785.",
               steps: [
-                "Step 1: Substitute x = 3 into f(x) = 2x + 1.",
-                "Step 2: Multiply first: 2 × 3 = 6.",
-                "Step 3: Add: 6 + 1 = 7."
+                "الجزء الصحيح متساوٍ في العددين (5).",
+                "اكتب 5.9 بصورة 5.900.",
+                "قارن خانة جزء من عشرة: 9 أكبر من 7.",
+                "إذن 5.9 > 5.785."
               ],
-              question: "Given f(x) = 2x + 1, find f(3).",
-              answer: "7"
-            }
-          ]
-        }
-      ]
-    }
-  }
-};
+              question: "قارن باستخدام (< أو = أو >): 5.9 □ 5.785",
+              options: [
+                { text: ">", isCorrect: true },
+                { text: "=", isCorrect: false },
+                { text: "<", isCorrect: false },
+                { text: "غير ذلك", isCorrect: false }
+              ],
+              answer: ">"
+            },
+            {
+              id: "p1-l20",
+              title: "الأعداد الأولية",
+              rule: "الأعداد الأولية تبدأ بـ 2، 3، 5، 7... وجميعها فردية ما عدا العدد 2.",
+              hint: "العدد 2 أولي لكنه زوجي، أما أول عدد أولي فردي بعده فهو 3.",
+              steps: [
+                "اكتب الأعداد الأولية بالترتيب: 2، 3، 5، 7.",
+                "العدد 1 ليس عدداً أولياً.",
+                "العدد 2 هو أصغر عدد أولي زوجي.",
+                "إذن أصغر عدد أولي فردي هو 3."
+              ],
+              question: "أصغر عدد أولي فردي هو:",
+              options: [
+                { text: "5", isCorrect: false },
+                { text: "1", isCorrect: false },
+                { text: "2", isCorrect: false },
+                { text: "3", isCorrect: true }
+              ],
+              answer: "3"
+            },
+            {
+              id: "p1-l21",
+              title: "التمييز بين العدد الأولي ومتعدد العوامل",
+              rule: "العدد الأولي له عاملان فقط (1 ونفسه).",
+              hint: "ابحث عن عدد يقبل القسمة على أرقام أخرى غير 1 ونفسه.",
+              steps: [
+                "الأعداد 11 و19 و17 لها عاملان فقط فهي أولية.",
+                "العدد 24 يقبل القسمة على 2 و3 و4 و6 و8 و12.",
+                "إذن 24 ليس عدداً أولياً.",
+                "اختر 24."
+              ],
+              question: "كل الأعداد التالية أولية، ما عدا:",
+              options: [
+                { text: "11", isCorrect: false },
+                { text: "24", isCorrect: true },
+                { text: "19", isCorrect: false },
+                { text: "17", isCorrect: false }
+              ],
+              answer: "24"
+            },
+            {
+              id: "p1-l22",
+              title: "مضاعفات العدد",
+              rule: "مضاعفات العدد 9 هي نواتج ضرب 9 في الأعداد الصحيحة (0، 9، 18، 27...).",
+              hint: "ابحث عن العدد الذي يقبل القسمة على 9 بدون باقٍ.",
+              steps: [
+                "اكتب مضاعفات العدد 9: 0، 9، 18، 27.",
+                "قارن القائمة بالاختيارات.",
+                "العدد 18 = 9 × 2.",
+                "إذن الاختيار الصحيح هو 18."
+              ],
+              question: "من مضاعفات العدد 9 هو:",
+              options: [
+                { text: "14", isCorrect: false },
+                { text: "15", isCorrect: false },
+                { 
